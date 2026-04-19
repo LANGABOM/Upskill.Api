@@ -1,0 +1,6 @@
+@Upskill.Api_HostAddress = http://localhost:5077
+
+GET {{Upskill.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
