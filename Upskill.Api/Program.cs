@@ -1,15 +1,29 @@
+using Upskill.Api.DataProviders.Repositories;
+using Upskill.Api.Infrastructure.Data;
+using Upskill.Api.Services.Implementations;
+using Upskill.Api.Services.Interfaces;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
+// 🔹 Add services to the container
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+
+// Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+// 🔥 Register your dependencies (BEFORE Build)
+builder.Services.AddSingleton<DapperContext>();
+
+builder.Services.AddScoped<LeagueRepository>();
+builder.Services.AddScoped<ILeagueRepository, LeagueService>();
+
+// 🔹 Build app
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// 🔥 Middleware (order matters)
+app.UseMiddleware<ExceptionMiddleware>();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -17,6 +31,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// (Later you'll add authentication here)
+// app.UseAuthentication();
 
 app.UseAuthorization();
 
